@@ -1,0 +1,4 @@
+haproxy_frontend_port: 80
+haproxy_balance_algo: "roundrobin"
+haproxy_check_uri: "/server.txt"
+haproxy_backend_port: 80

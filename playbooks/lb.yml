@@ -1,0 +1,5 @@
+- name: Load balancer
+  hosts: loadbalancers
+  become: true
+  roles:
+    - haproxy

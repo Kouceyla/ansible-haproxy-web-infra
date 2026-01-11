@@ -1,0 +1,9 @@
+app_name: "drinkwithzayy"
+app_domain: "_"
+web_port: 80
+
+deploy_root: "/var/www/{{ app_name }}"
+deploy_dist: "{{ deploy_root }}/dist"
+
+# build output expected on controller after `npm run build`
+local_dist_path: "{{ playbook_dir }}/../app/dist"

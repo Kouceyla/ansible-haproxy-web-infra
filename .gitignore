@@ -1,0 +1,13 @@
+# Node
+node_modules/
+dist/
+
+# Ansible
+*.retry
+
+# OS / Editor
+.vscode/
+.DS_Store
+
+# Secrets
+*.pem

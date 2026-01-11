@@ -1,0 +1,130 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Mode Clair : Blanc cassé -> Gris très léger */
+    --background: 0 0% 100%; /* Blanc */
+    --foreground: 240 10% 3.9%; /* Presque noir */
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 97.5%; /* Gris un peu plus doux */
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.5rem;
+  }
+ 
+  /* THÈME BLEU NUIT (Plus profond) */
+  .dark {
+    --background: 240 10% 3.9%;   /* Gris très sombre (presque noir) */
+    --foreground: 210 40% 98%; /* Blanc cassé */
+    
+    /* Les cartes utiliseront des couleurs custom, mais on garde une base */
+    --card: 240 4.8% 9.5%; /* Gris un peu plus clair */
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 240 10% 3.9%;
+    
+    /* On rend le "secondary" plus subtil pour les boutons */
+    --secondary: 240 4.8% 12.5%;  /* Gris (plus clair que le fond) */
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 240 4.8% 12.5%;
+    --muted-foreground: 215 28% 47%;
+    --accent: 240 4.8% 12.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4.8% 12.5%; /* Bordures un peu plus visibles */
+    --input: 240 4.8% 12.5%;
+    --ring: 240 4.8% 12.5%;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+     /* Assure une transition douce des couleurs de fond */
+    @apply transition-colors duration-300;
+  }
+}
+
+/* VOS ANCIENNES ANIMATIONS */
+@layer utilities {
+  /* Animation de fond (utilise les variables du thème) */
+  .animated-bg {
+    /* Le dégradé utilise maintenant les variables --background et --secondary */
+    background: linear-gradient(120deg, hsl(var(--background)), hsl(var(--secondary)));
+    background-size: 200% 200%;
+    animation: bgMove 15s ease infinite; /* Durée augmentée pour plus de douceur */
+  }
+
+  @keyframes bgMove {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Pointeur de la roulette (Inchangé) */
+  .roulette::after {
+    /* ... */
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 18px solid #ec4899; /* rose-500 */
+    z-index: 10;
+    animation: blink 1s infinite ease-in-out;
+  }
+
+  @keyframes blink {
+    /* ... */
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Classes pour le bouton de partage (Inchangé) */
+  .share-button {
+     /* ... */
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transition-delay: 0ms;
+  }
+  .share-button.visible {
+     /* ... */
+    opacity: 1;
+    transform: scale(1);
+    transition-delay: 200ms;
+  }
+  .recipe-text {
+    white-space: pre-wrap;
+  }
+}

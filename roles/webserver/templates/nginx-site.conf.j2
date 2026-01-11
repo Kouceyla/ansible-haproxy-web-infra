@@ -1,0 +1,16 @@
+server {
+    listen {{ web_port }};
+    server_name {{ app_domain }};
+
+    root {{ deploy_dist }};
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location = /server.txt {
+        default_type text/plain;
+        try_files /server.txt =404;
+    }
+}
